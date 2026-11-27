@@ -1,5 +1,7 @@
 # Psykisk Helse – Mobilveileder & Mestringsstøtte
 
+<img width="1024" height="559" alt="image_4d122f34-8383-4b01-b157-75b5fb49ae88" src="https://github.com/user-attachments/assets/6904467c-51d7-4e24-8d24-062099b1bd43" />
+
 
 
 <img width="640" height="360" alt="image_acfae5f0-0700-4d77-9644-44cac1afc6ae" src="https://github.com/user-attachments/assets/808915ff-1b3c-4b3c-bd16-eec604de47e8" />
