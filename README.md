@@ -26,18 +26,12 @@ Applikasjonen er bygget med **mobil-først-prinsippet** (`100dvh`, `viewport-fit
 
 ---
 
-## SVG-ikoner og visuelle grafer for psykisk helse
 
-Nedenfor finnes skalerbare, inline-klare **SVG-ikoner og infografikk-elementer** tilpasset appens Material Design 3-fargepalett (salviegrønn `#2E6F5E` og dempet lavendel `#5B5F97`).
 
-### 1. Emosjonell balanse og sinnstilstand (Ikon)
-Representerer indre ro, kognitiv balanse og mental klarhet.
 
-```svg
-<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" role="img" aria-label="Ikon for emosjonell balanse og psykisk helse">
-  <rect width="96" height="96" rx="24" fill="#E8F3F0"/>
-  <circle cx="48" cy="48" r="30" stroke="#2E6F5E" stroke-width="3" stroke-dasharray="4 4"/>
-  <path d="M48 26C37.5 26 29 34.5 29 45C29 52.8 33.7 59.5 40.5 62.4V68C40.5 69.7 41.8 71 43.5 71H52.5C54.2 71 55.5 69.7 55.5 68V62.4C62.3 59.5 67 52.8 67 45C67 34.5 58.5 26 48 26Z" fill="#FFFFFF" stroke="#2E6F5E" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M39 46C41.5 42 44.5 42 48 46C51.5 50 54.5 50 57 46" stroke="#5B5F97" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="48" cy="36" r="2.5" fill="#2E6F5E"/>
-</svg>
+
+<img width="1024" height="559" alt="image_6616cf6a-5574-4222-b7d1-50dc4247d993" src="https://github.com/user-attachments/assets/9f353f8d-7a2f-48f7-b6a4-954428f893c4" />
+
+
+
+
