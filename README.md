@@ -11,7 +11,13 @@
 >>> Psykisk Dillema
 >>> 
 >>> Psykisk Teknologier
-
+>>>
+>>> Psykisk Interaksjoner
+>>>
+>>> Psykisk Grafikk
+>>>>>
+>>>>
+>>>>>> Psykisk App innhold 
 ------------
 
 
