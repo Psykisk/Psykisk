@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <meta name="theme-color" content="#3B695B" />
+  <title>Psykisk Helse – Mobilveileder &amp; Mestringsstøtte</title>
+  <!-- Laster Tailwind CSS og Google Font Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            md: {
+              primary: '#3B695B',       // Salviegrønn Material 3 primær
+              onPrimary: '#FFFFFF',
+              primaryContainer: '#BEECE0',
+              onPrimaryContainer: '#052019',
+              secondary: '#4C635B',
+              secondaryContainer: '#CEE9DE',
+              onSecondaryContainer: '#082019',
+              tertiary: '#3D6373',      // Dempet blåtone for ro
+              tertiaryContainer: '#C1E8FB',
+              onTertiaryContainer: '#001F29',
+              surface: '#F7FAF7',       // Varm sand / myk lys overflate
+              surfaceContainer: '#ECF1ED',
+              surfaceCard: '#FFFFFF',
+              outline: '#707975',
+              outlineVariant: '#BFC9C3',
+              error: '#BA1A1A',
+              errorContainer: '#FFDAD6',
+              onErrorContainer: '#410002',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Grunnleggende mobil- og layoutinnstillinger */
+    html, body {
+      min-width: 360px;
+      width: 100%;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      background-color: #F7FAF7;
+      color: #171D1B;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    /* Tilpasset rullefelt for horisontale W3/Material faner */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* W3.CSS-inspirert sidemeny (Drawer) animasjon */
+    .w3-sidebar-drawer {
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.2, 0.0, 0, 1.0);
+      will-change: transform;
+    }
+    .w3-sidebar-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Bakgrunnsoverlegg (Backdrop) */
+    .w3-overlay-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .w3-overlay-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Android Material Design 3 Ripple / Berøringseffekt */
+    .md-ripple {
+      position: relative;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+    }
+    .md-ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: mdRippleAnim 0.55s linear;
+      background-color: rgba(59, 105, 91, 0.22);
+      pointer-events: none;
+    }
+    .md-ripple-light .md-ripple-wave {
+      background-color: rgba(255, 255, 255, 0.32);
+    }
+    @keyframes mdRippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    /* Faneindikator overgang */
+    .tab-btn {
+      position: relative;
+      min-height: 48px;
+      min-width: 44px;
+    }
+    .tab-btn.active {
+      color: #3B695B;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 14%;
+      right: 14%;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background-color: #3B695B;
+    }
+
+    /* Pustesirkel animasjon for jordings- og pusteøvelse */
+    .breathing-circle {
+      transition: transform 4s ease-in-out, background-color 2s ease;
+    }
+    .breathing-inhale {
+      transform: scale(1.32);
+      background-color: #BEECE0;
+    }
+    .breathing-hold {
+      transform: scale(1.32);
+      background-color: #C1E8FB;
+    }
+    .breathing-exhale {
+      transform: scale(0.92);
+      background-color: #CEE9DE;
+    }
+
+    /* Safe-area padding for moderne mobiler */
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+    }
+  </style>
+</head>
+<body class="w-full min-h-[100dvh] flex flex-col bg-md-surface text-[#171D1B] antialiased selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer">
+
+  <!-- Mørkt bakgrunnsoverlegg når W3 Hamburger-skuff er åpen -->
+  <div id="drawerBackdrop"
+       class="w3-overlay-backdrop fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px]"
+       aria-hidden="true"></div>
+
+  <!-- W3.CSS-inspirert Android Navigation Drawer (Sidemeny) -->
+  <aside id="navDrawer"
+         class="w3-sidebar-drawer fixed top-0 left-0 z-50 h-[100dvh] w-[82%] max-w-[320px] bg-md-surfaceCard shadow-2xl rounded-r-3xl flex flex-col justify-between safe-top safe-bottom"
+         aria-label="Hovedmeny"
+         aria-hidden="true">
+    <div class="flex flex-col h-full overflow-y-auto">
+      <!-- Skuffe-topp med Material 3 profil/app-header -->
+      <div class="p-5 bg-md-primaryContainer text-md-onPrimaryContainer rounded-tr-3xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-11 h-11 rounded-2xl bg-md-primary text-white flex items-center justify-center shadow-sm">
+            <!-- Hjerte/blad-ikon SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <button id="closeDrawerBtn"
+                  type="button"
+                  aria-label="Lukk meny"
+                  class="md-ripple min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-md-onPrimaryContainer hover:bg-black/10 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <h2 class="text-lg font-bold tracking-tight">Psykisk Helse</h2>
+        <p class="text-xs opacity-85 mt-0.5 leading-relaxed">Kunnskapsbase, kartlegging og mestring</p>
+      </div>
+
+      <!-- W3-stil navigasjonslenker (minst 48px høyde) -->
+      <nav class="p-3 space-y-1.5 flex-1" aria-label="Skuffenavigasjon">
+        <p class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-md-outline">Seksjoner</p>
+
+        <button type="button" data-tab="oversikt"
+                class="drawer-nav-item md-ripple w-full min-h-[48px] px-4 py-3 rounded-full flex items-center gap-3.5 text-left text-sm font-medium transition bg-md-secondaryContainer text-md-onSecondaryContainer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Oversikt / Tilstander</span>
+        </button>
+
+        <button type="button" data-tab="kartlegging"
+                class="drawer-nav-item md-ripple w-full min-h-[48px] px-4 py-3 rounded-full flex items-center gap-3.5 text-left text-sm font-medium text-[#171D1B] hover:bg-md-surfaceContainer transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <span>Søk &amp; Kartlegging</span>
+        </button>
+
+        <button type="button" data-tab="beskyttelse"
+                class="drawer-nav-item md-ripple w-full min-h-[48px] px-4 py-3 rounded-full flex items-center gap-3.5 text-left text-sm font-medium text-[#171D1B] hover:bg-md-surfaceContainer transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>Beskyttelsesfaktorer</span>
+        </button>
+
+        <button type="button" data-tab="hjelp"
+                class="drawer-nav-item md-ripple w-full min-h-[48px] px-4 py-3 rounded-full flex items-center gap-3.5 text-left text-sm font-medium text-[#171D1B] hover:bg-md-surfaceContainer transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>Hjelp i Norge</span>
+        </button>
+
+        <hr class="my-3 border-md-outlineVariant/50" />
+
+        <p class="px-3 pt-1 pb-1 text-[11px] font-semibold uppercase tracking-wider text-md-outline">Hurtigvalg tilstander</p>
+        <div id="drawerConditionShortcuts" class="space-y-1">
+          <!-- Fylles dynamisk fra JSON -->
+        </div>
+      </nav>
+
+      <!-- Bunninformasjon i skuffen -->
+      <div class="p-4 m-3 rounded-2xl bg-md-surfaceContainer text-xs text-md-secondary">
+        <div class="flex items-center justify-between font-semibold text-[#171D1B] mb-1">
+          <span>Datasett v1.0 (NO)</span>
+          <span class="px-2 py-0.5 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer text-[10px]">4 tilstander</span>
+        </div>
+        <p class="leading-relaxed opacity-90">Akutt behov for hjelp? Ring <strong>116 123</strong> eller <strong>116 117</strong>.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Android Top App Bar + W3/Material Horisontal Fanelinje -->
+  <header class="sticky top-0 z-30 w-full bg-md-surface/95 backdrop-blur-md border-b border-md-outlineVariant/40 shadow-sm safe-top">
+    <div class="max-w-3xl mx-auto w-full">
+      <!-- Topplinje med Hamburger-knapp (☰), Tittel og Hurtig-nødhjelp -->
+      <div class="flex items-center justify-between px-2 sm:px-4 h-16">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <!-- Hamburger-knapp >= 44x44px -->
+          <button id="openDrawerBtn"
+                  type="button"
+                  aria-label="Åpne hovedmeny"
+                  aria-expanded="false"
+                  aria-controls="navDrawer"
+                  class="md-ripple min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center text-[#171D1B] hover:bg-md-surfaceContainer active:bg-md-secondaryContainer transition">
+            <span class="text-2xl leading-none select-none" aria-hidden="true">☰</span>
+          </button>
+
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#171D1B] truncate">
+              Psykisk Helse
+            </h1>
+            <p id="headerSubtitle" class="text-xs text-md-secondary truncate">
+              Oversikt &amp; mestringsstrategier
+            </p>
+          </div>
+        </div>
+
+        <!-- Hurtigknapp for Hjelp i Norge (min 44px høy) -->
+        <button type="button"
+                data-tab="hjelp"
+                class="top-help-btn md-ripple min-h-[44px] px-3.5 py-2 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:brightness-95 transition shrink-0">
+          <svg class="w-4 h-4 text-md-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>Få hjelp</span>
+        </button>
+      </div>
+
+      <!-- W3.CSS-bar / Android Material Tabs (Horisontalt rullbar fanelinje) -->
+      <nav aria-label="Hovedfaner" class="w-full overflow-x-auto no-scrollbar border-t border-md-outlineVariant/30 bg-md-surface">
+        <div class="flex items-stretch min-w-max sm:min-w-0 sm:grid sm:grid-cols-4 px-1">
+          <button type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-tab="oversikt"
+                  class="tab-btn active md-ripple px-4 py-3 text-sm text-md-secondary hover:text-[#171D1B] transition whitespace-nowrap flex items-center justify-center gap-2">
+            <span>Oversikt</span>
+          </button>
+
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="kartlegging"
+                  class="tab-btn md-ripple px-4 py-3 text-sm text-md-secondary hover:text-[#171D1B] transition whitespace-nowrap flex items-center justify-center gap-2">
+            <span>Søk &amp; Kartlegging</span>
+          </button>
+
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="beskyttelse"
+                  class="tab-btn md-ripple px-4 py-3 text-sm text-md-secondary hover:text-[#171D1B] transition whitespace-nowrap flex items-center justify-center gap-2">
+            <span>Beskyttelse</span>
+          </button>
+
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="hjelp"
+                  class="tab-btn md-ripple px-4 py-3 text-sm text-md-secondary hover:text-[#171D1B] transition whitespace-nowrap flex items-center justify-center gap-2">
+            <span>Hjelp i Norge</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hovedinnhold -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-5 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- SEKSJON 1: OVERSIKT / TILSTANDER                          -->
+    <!-- ========================================================= -->
+    <section id="section-oversikt" class="tab-panel space-y-5" aria-labelledby="tab-oversikt-heading">
+      <!-- Intro-banner i Material 3 Card -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-md-primaryContainer/60 border border-md-primary/15">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-md-primary text-white text-[11px] font-semibold tracking-wide uppercase mb-2">
+              Kunnskapsoversikt
+            </span>
+            <h2 id="tab-oversikt-heading" class="text-lg sm:text-xl font-bold text-md-onPrimaryContainer">
+              Psykiske helseutfordringer
+            </h2>
+            <p id="metadataDesc" class="text-sm text-md-onPrimaryContainer/85 mt-1 leading-relaxed">
+              <!-- Fylles fra metadata.beskrivelse -->
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter-chips (Material 3 Filter Chips >= 44px høyde) -->
+      <div aria-label="Filtrer tilstander" class="space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-md-secondary px-1">Filtrer etter tilstand</p>
+        <div id="conditionFilterChips" class="flex flex-wrap gap-2">
+          <!-- Genereres dynamisk fra JSON -->
+        </div>
+      </div>
+
+      <!-- Kortliste for psykiske helseutfordringer -->
+      <div id="conditionsContainer" class="space-y-4">
+        <!-- Genereres dynamisk fra JSON -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSJON 2: SØK & KARTLEGGING + PUSTEØVELSE                -->
+    <!-- ========================================================= -->
+    <section id="section-kartlegging" class="tab-panel hidden space-y-6" aria-labelledby="tab-kartlegging-heading">
+      <!-- Søkefelt i Material 3 Search Bar-stil -->
+      <div class="bg-md-surfaceCard p-4 sm:p-5 rounded-3xl shadow-sm border border-md-outlineVariant/40 space-y-4">
+        <div>
+          <h2 id="tab-kartlegging-heading" class="text-lg font-bold text-[#171D1B]">Søk &amp; Symptomkartlegging</h2>
+          <p class="text-sm text-md-secondary mt-1">
+            Søk i fritekst eller kryss av symptomer du kjenner deg igjen i for å se relevante utfordringer og mestringsstrategier.
+          </p>
+        </div>
+
+        <!-- Fritekstsøk -->
+        <div class="relative">
+          <label for="searchInput" class="sr-only">Søk etter symptom, tilstand eller mestringsstrategi</label>
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-md-outline pointer-events-none">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+          </span>
+          <input id="searchInput"
+                 type="search"
+                 placeholder="Søk f.eks. hjertebank, søvnvansker, grensesetting..."
+                 class="w-full min-h-[48px] pl-11 pr-11 py-2.5 rounded-full bg-md-surfaceContainer text-sm text-[#171D1B] placeholder:text-md-outline border border-transparent focus:border-md-primary focus:bg-white focus:outline-none transition" />
+          <button id="clearSearchBtn"
+                  type="button"
+                  aria-label="Tøm søk"
+                  class="hidden absolute inset-y-0 right-1.5 my-auto min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-md-secondary hover:bg-black/5">
+            ✕
+          </button>
+        </div>
+
+        <!-- Symptom-sjekkliste (Psykiske & Fysiske chips) -->
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-md-secondary">Velg symptomer (klikk for å krysse av)</span>
+            <button id="resetSymptomsBtn"
+                    type="button"
+                    class="hidden min-h-[44px] px-3 text-xs font-semibold text-md-primary hover:underline">
+              Nullstill valg
+            </button>
+          </div>
+
+          <div>
+            <p class="text-xs font-medium text-md-tertiary mb-1.5">Psykiske symptomer</p>
+            <div id="psychSymptomCheckboxes" class="flex flex-wrap gap-2">
+              <!-- Fylles fra JSON -->
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-medium text-md-primary mb-1.5">Fysiske symptomer</p>
+            <div id="physSymptomCheckboxes" class="flex flex-wrap gap-2">
+              <!-- Fylles fra JSON -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultater fra søk/kartlegging -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 id="mappingResultTitle" class="text-sm font-bold uppercase tracking-wider text-md-secondary">
+            Relevante treff (4)
+          </h3>
+          <span id="selectedCountBadge" class="text-xs font-medium text-md-primary"></span>
+        </div>
+        <div id="mappingResultsContainer" class="space-y-4">
+          <!-- Fylles dynamisk -->
+        </div>
+      </div>
+
+      <!-- Interaktiv Puste- og Jordingsøvelse (4-4-6 pusteteller) -->
+      <div class="bg-md-tertiaryContainer/50 border border-md-tertiary/20 rounded-3xl p-5 text-center space-y-4">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-md-tertiary text-white text-[11px] font-semibold uppercase tracking-wide">
+            Mestringsverktøy
+          </span>
+          <h3 class="text-lg font-bold text-md-onTertiaryContainer">Rolig Pusteøvelse (4–4–6)</h3>
+          <p class="text-xs sm:text-sm text-md-onTertiaryContainer/80 max-w-md mx-auto">
+            Hjelper ved indre uro, hjertebank og overaktivering. Følg sirkelen: pust inn i 4 sek, hold i 4 sek, pust rolig ut i 6 sek.
+          </p>
+        </div>
+
+        <div class="py-4 flex flex-col items-center justify-center">
+          <div id="breathingCircle"
+               class="breathing-circle w-36 h-36 rounded-full bg-md-secondaryContainer border-4 border-md-primary/30 flex flex-col items-center justify-center shadow-inner">
+            <span id="breathingPhaseText" class="text-sm font-bold text-md-onPrimaryContainer">Klar</span>
+            <span id="breathingTimerText" class="text-2xl font-bold text-md-primary mt-0.5">4s</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <button id="toggleBreathingBtn"
+                  type="button"
+                  class="md-ripple md-ripple-light min-h-[48px] px-6 py-3 rounded-full bg-md-primary text-white text-sm font-semibold shadow-sm hover:brightness-105 transition">
+            Start pusteøvelse
+          </button>
+          <button id="stopBreathingBtn"
+                  type="button"
+                  class="hidden md-ripple min-h-[48px] px-5 py-3 rounded-full bg-white text-md-onPrimaryContainer border border-md-outlineVariant text-sm font-semibold hover:bg-md-surfaceContainer transition">
+            Stopp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSJON 3: BESKYTTELSESFAKTORER                           -->
+    <!-- ========================================================= -->
+    <section id="section-beskyttelse" class="tab-panel hidden space-y-5" aria-labelledby="tab-beskyttelse-heading">
+      <div class="p-5 rounded-3xl bg-md-secondaryContainer/70 border border-md-secondary/15 space-y-2">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-md-secondary text-white text-[11px] font-semibold uppercase tracking-wide">
+          Forebygging &amp; Egenomsorg
+        </span>
+        <h2 id="tab-beskyttelse-heading" class="text-lg sm:text-xl font-bold text-md-onSecondaryContainer">
+          Generelle beskyttelsesfaktorer
+        </h2>
+        <p class="text-sm text-md-onSecondaryContainer/85 leading-relaxed">
+          Disse fem grunnpilarene styrker den psykiske motstandskraften. Huk av punktene du har fokusert på i dag for din egen oversikt.
+        </p>
+
+        <!-- Fremdriftsindikator i Material 3-stil -->
+        <div class="pt-2">
+          <div class="flex items-center justify-between text-xs font-semibold text-md-onSecondaryContainer mb-1.5">
+            <span>Dagens sjekkliste</span>
+            <span id="protectionProgressText">0 av 5 fullført</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/80 overflow-hidden">
+            <div id="protectionProgressBar" class="h-full bg-md-primary rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kortliste over de 5 beskyttelsesfaktorene -->
+      <div id="protectionFactorsContainer" class="space-y-3">
+        <!-- Genereres dynamisk fra JSON -->
+      </div>
+
+      <div class="flex justify-end">
+        <button id="resetProtectionBtn"
+                type="button"
+                class="md-ripple min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-md-secondary hover:bg-md-surfaceContainer transition">
+          Nullstill dagens sjekkpunkter
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSJON 4: HJELP I NORGE                                  -->
+    <!-- ========================================================= -->
+    <section id="section-hjelp" class="tab-panel hidden space-y-5" aria-labelledby="tab-hjelp-heading">
+      <div class="p-5 rounded-3xl bg-md-primary text-white shadow-sm space-y-2">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-semibold uppercase tracking-wide">
+          Hjelpeinstanser i Norge
+        </span>
+        <h2 id="tab-hjelp-heading" class="text-xl font-bold">Du trenger ikke stå i det alene</h2>
+        <p class="text-sm text-white/90 leading-relaxed">
+          Her finner du direkte kontaktinformasjon til norske helse- og støttetjenester. Ved akutt livsfare, ring alltid medisinsk nødtelefon <strong>113</strong>.
+        </p>
+      </div>
+
+      <!-- Handlingskort generert fra JSON hjelpeinstanser_norge -->
+      <div id="helpServicesContainer" class="space-y-4">
+        <!-- Fylles fra JSON -->
+      </div>
+
+      <!-- Informasjonsmerknad fra JSON metadata.merknad -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-md-surfaceContainer border border-md-outlineVariant/60 flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-md-tertiaryContainer text-md-onTertiaryContainer flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-sm font-bold text-[#171D1B]">Viktig merknad</h3>
+          <p id="metadataDisclaimer" class="text-xs sm:text-sm text-md-secondary leading-relaxed">
+            <!-- Fylles fra metadata.merknad -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Semantisk Footer -->
+  <footer class="w-full border-t border-md-outlineVariant/40 bg-md-surfaceContainer/60 mt-auto safe-bottom">
+    <div class="max-w-3xl mx-auto px-4 py-5 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-md-secondary">
+      <div>
+        <p class="font-semibold text-[#171D1B]">Psykisk Helse – Strukturert Oversikt</p>
+        <p id="footerNote" class="mt-0.5 opacity-90">Kun til informasjons- og strukturformål.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="tel:116123"
+           class="md-ripple min-h-[44px] px-3.5 py-2 rounded-full bg-white border border-md-outlineVariant/60 text-md-primary font-semibold flex items-center gap-1.5 shadow-2xs hover:bg-md-primaryContainer/30 transition">
+          <span>Hjelpetelefonen: 116 123</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Applikasjonsdata og logikk -->
+  <script>
+    // Nøyaktig JSON-datastruktur som oppgitt av brukeren
+    const psykiskHelseData = {
+      "metadata": {
+        "språk": "no",
+        "versjon": "1.0",
+        "beskrivelse": "Strukturert oversikt over vanlige psykiske helseutfordringer, symptomer, risikofaktorer og mestringsstrategier.",
+        "merknad": "Kun til informasjons- og strukturformål. Erstatter ikke medisinsk eller psykologisk rådgivning."
+      },
+      "psykiske_helseutfordringer": [
+        {
+          "id": "angstlidelser",
+          "navn": "Angstlidelser",
+          "kategori": "Angst og fryktrelaterte tilstander",
+          "beskrivelse": "Vedvarende og overdreven frykt, bekymring eller uro som påvirker daglig fungering.",
+          "undertyper": [
+            "Generalisert angstlidelse (GAD)",
+            "Panikklidelse",
+            "Sosial angstlidelse",
+            "Spesifikke fobier"
+          ],
+          "vanlige_symptomer": {
+            "psykiske": [
+              "Konstant bekymring",
+              "Rastløshet og indre uro",
+              "Konsentrasjonsvansker",
+              "Katastrofetanker"
+            ],
+            "fysiske": [
+              "Hjertebank",
+              "Kortpustethet",
+              "Muskelspenninger",
+              "Svimmelhet og svette"
+            ]
+          },
+          "mestringsstrategier": [
+            "Pusteøvelser og avspenningsteknikker",
+            "Gradvis eksponering",
+            "Kognitiv atferdsterapi (KAT)"
+          ]
+        },
+        {
+          "id": "depresjon",
+          "navn": "Depresjon",
+          "kategori": "Stemningslidelser",
+          "beskrivelse": "Langvarig nedstemthet, tap av interesse og glede, samt redusert energinivå.",
+          "undertyper": [
+            "Moderat til alvorlig depressiv episode",
+            "Dystymi (vedvarende depressiv lidelse)",
+            "Sesongavhengig depresjon (SAD)"
+          ],
+          "vanlige_symptomer": {
+            "psykiske": [
+              "Vedvarende tristhet eller tomhetsfølelse",
+              "Tap av interesse for aktiviteter man vanligvis liker",
+              "Følelse av verdiløshet eller skyld",
+              "Beslutningsvegring"
+            ],
+            "fysiske": [
+              "Utmattelse og energimangel",
+              "Søvnforstyrrelser (insomni eller hypersomni)",
+              "Endringer i appetitt og vekt"
+            ]
+          },
+          "mestringsstrategier": [
+            "Opprettholde faste døgnrytmer",
+            "Fysisk aktivitet",
+            "Sosial kontakt og samtaleterapi"
+          ]
+        },
+        {
+          "id": "utbrenthet",
+          "navn": "Utbrenthet",
+          "kategori": "Stress- og belastningsrelaterte tilstander",
+          "beskrivelse": "Tilstand av fysisk, emosjonell og mental utmattelse forårsaket av langvarig og overveldende stress.",
+          "undertyper": [],
+          "vanlige_symptomer": {
+            "psykiske": [
+              "Emosjonell nummenhet eller kynisme",
+              "Følelse av utilstrekkelighet",
+              "Irritabilitet",
+              "Redusert motivasjon"
+            ],
+            "fysiske": [
+              "Kronisk tretthet",
+              "Hodepine og mageplager",
+              "Nedsatt immunforsvar"
+            ]
+          },
+          "mestringsstrategier": [
+            "Grensesetting i jobb og privatliv",
+            "Hvile og restitusjon",
+            "Prioritering og arbeidsbelastningsreduksjon"
+          ]
+        },
+        {
+          "id": "ptsd",
+          "navn": "Posttraumatisk stresslidelse (PTSD)",
+          "kategori": "Traume- og stressrelaterte lidelser",
+          "beskrivelse": "Reaksjon som kan oppstå etter å ha opplevd eller vært vitne til en svært skremmende eller livstruende hendelse.",
+          "undertyper": [
+            "PTSD",
+            "Kompleks PTSD (K-PTSD)"
+          ],
+          "vanlige_symptomer": {
+            "psykiske": [
+              "Gjenopplevelser (flashbacks og mareritt)",
+              "Unngåelse av påminnelser om traumet",
+              "Overaktivering (konstant på vakt)",
+              "Negative endringer i tankemønster og humør"
+            ],
+            "fysiske": [
+              "Skvettenhet",
+              "Søvnvansker",
+              "Høyt stressnivå i kroppen"
+            ]
+          },
+          "mestringsstrategier": [
+            "Traumefokusert terapi (f.eks. EMDR eller kognitiv prosesseringsterapi)",
+            "Jordingsøvelser (grounding)",
+            "Trygge relasjoner og støttegrupper"
+          ]
+        }
+      ],
+      "generelle_beskyttelsesfaktorer": [
+        "Støttende sosialt nettverk",
+        "Regelmessig søvn og balansert kosthold",
+        "Fysisk aktivitet",
+        "Tidlig profesjonell hjelp",
+        "Åpenhet og redusert stigma"
+      ],
+      "hjelpeinstanser_norge": [
+        {
+          "navn": "Fastlege",
+          "rolle": "Førstelinje for vurdering, oppfølging og henvisning til spesialisthelsetjenesten (DPS)."
+        },
+        {
+          "navn": "Mental Helse Hjelpetelefonen",
+          "kontakt": "116 123",
+          "tilgjengelighet": "Døgnåpent, gratis og anonymt"
+        },
+        {
+          "navn": "Legevakt",
+          "kontakt": "116 117",
+          "rolle": "Ved akutt behov for helsehjelp utenom fastlegens åpningstid"
+        }
+      ]
+    };
+
+    // Applikasjonstilstand
+    const state = {
+      activeTab: 'oversikt',
+      selectedConditionFilter: 'alle',
+      searchQuery: '',
+      selectedSymptoms: new Set(),
+      checkedProtectionFactors: new Set(),
+      breathingInterval: null,
+      breathingActive: false
+    };
+
+    // Opprett trygg HTML-tekst
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Android Material Ripple-effekt på knapper og klikkbare elementer
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.md-ripple');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'md-ripple-wave';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      target.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+
+    // W3 Hamburger Drawer styring
+    const navDrawer = document.getElementById('navDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+    function openDrawer() {
+      navDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      navDrawer.setAttribute('aria-hidden', 'false');
+      openDrawerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      navDrawer.setAttribute('aria-hidden', 'true');
+      openDrawerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Lukk skuff med Escape-tasten
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navDrawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Fane-navigasjon (synkroniserer toppfaner og sidemeny)
+    const tabSubtitles = {
+      oversikt: 'Oversikt & mestringsstrategier',
+      kartlegging: 'Søk, symptomfilter & pusteøvelse',
+      beskyttelse: 'Forebygging & daglig egenomsorg',
+      hjelp: 'Hjelpeinstanser & kontakt i Norge'
+    };
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+
+      // Oppdater toppfaner
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      // Oppdater skuffe-menyelementer
+      document.querySelectorAll('.drawer-nav-item').forEach((item) => {
+        const isActive = item.dataset.tab === tabId;
+        if (isActive) {
+          item.classList.add('bg-md-secondaryContainer', 'text-md-onSecondaryContainer');
+          item.classList.remove('text-[#171D1B]', 'hover:bg-md-surfaceContainer');
+        } else {
+          item.classList.remove('bg-md-secondaryContainer', 'text-md-onSecondaryContainer');
+          item.classList.add('text-[#171D1B]', 'hover:bg-md-surfaceContainer');
+        }
+      });
+
+      // Vis riktig seksjon
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `section-${tabId}`);
+      });
+
+      // Oppdater undertittel i appbar
+      const subtitleEl = document.getElementById('headerSubtitle');
+      if (subtitleEl && tabSubtitles[tabId]) {
+        subtitleEl.textContent = tabSubtitles[tabId];
+      }
+
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Koble klikk på faner og skuffeknapper
+    document.querySelectorAll('[data-tab]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const targetTab = el.dataset.tab;
+        if (targetTab) switchTab(targetTab);
+      });
+    });
+
+    // Render Seksjon 1: Filterchips og Tilstandskort
+    function renderOverview() {
+      document.getElementById('metadataDesc').textContent = psykiskHelseData.metadata.beskrivelse;
+      document.getElementById('metadataDisclaimer').textContent = psykiskHelseData.metadata.merknad;
+      document.getElementById('footerNote').textContent = psykiskHelseData.metadata.merknad;
+
+      // Filterchips
+      const filterContainer = document.getElementById('conditionFilterChips');
+      const filters = [
+        { id: 'alle', label: 'Alle (4)' },
+        ...psykiskHelseData.psykiske_helseutfordringer.map((c) => ({
+          id: c.id,
+          label: c.navn.split(' (')[0]
+        }))
+      ];
+
+      filterContainer.innerHTML = filters.map((f) => {
+        const active = state.selectedConditionFilter === f.id;
+        return `
+          <button type="button"
+                  data-filter="${escapeHTML(f.id)}"
+                  class="condition-filter-btn md-ripple min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-md-secondaryContainer text-md-onSecondaryContainer border-md-primary/40 font-semibold shadow-2xs'
+                      : 'bg-white text-md-secondary border-md-outlineVariant hover:bg-md-surfaceContainer'
+                  }">
+            ${active ? '<span aria-hidden="true">✓</span>' : ''}
+            <span>${escapeHTML(f.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      filterContainer.querySelectorAll('.condition-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedConditionFilter = btn.dataset.filter;
+          renderOverview();
+        });
+      });
+
+      // Kort for hver psykiske helseutfordring
+      const cardsContainer = document.getElementById('conditionsContainer');
+      const filteredList = state.selectedConditionFilter === 'alle'
+        ? psykiskHelseData.psykiske_helseutfordringer
+        : psykiskHelseData.psykiske_helseutfordringer.filter((c) => c.id === state.selectedConditionFilter);
+
+      cardsContainer.innerHTML = filteredList.map((item) => renderConditionCard(item)).join('');
+    }
+
+    // Bygg ett Material 3-kort for en tilstand
+    function renderConditionCard(item, matchedSymptoms = []) {
+      const hasSubtypes = Array.isArray(item.undertyper) && item.undertyper.length > 0;
+
+      return `
+        <article id="card-${escapeHTML(item.id)}"
+                 class="bg-md-surfaceCard rounded-3xl p-5 shadow-sm border border-md-outlineVariant/45 space-y-4 transition">
+          <!-- Kort-topp -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-md-tertiaryContainer/80 text-md-onTertiaryContainer text-xs font-semibold">
+                ${escapeHTML(item.kategori)}
+              </span>
+              ${matchedSymptoms.length > 0 ? `
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-md-primary text-white text-xs font-semibold">
+                  ${matchedSymptoms.length} symptomtreff
+                </span>
+              ` : ''}
+            </div>
+            <h3 class="text-xl font-bold text-[#171D1B] pt-1">${escapeHTML(item.navn)}</h3>
+            <p class="text-sm text-md-secondary leading-relaxed">${escapeHTML(item.beskrivelse)}</p>
+          </div>
+
+          <!-- Undertyper (hvis tilgjengelig) -->
+          ${hasSubtypes ? `
+            <div class="space-y-2 pt-1">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-md-outline">Undertyper</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.undertyper.map((sub) => `
+                  <span class="px-3 py-1.5 rounded-xl bg-md-surfaceContainer text-xs font-medium text-[#171D1B]">
+                    ${escapeHTML(sub)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="pt-1">
+              <span class="inline-block px-3 py-1 rounded-xl bg-md-surfaceContainer/70 text-xs text-md-secondary">
+                Ingen spesifikke undertyper klassifisert
+              </span>
+            </div>
+          `}
+
+          <!-- Vanlige symptomer: Psykiske og Fysiske -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-md-surfaceContainer/75 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-md-tertiary flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-md-tertiary"></span>
+                Psykiske symptomer
+              </h4>
+              <ul class="space-y-1.5 text-sm text-[#171D1B]">
+                ${item.vanlige_symptomer.psykiske.map((sym) => {
+                  const isMatch = matchedSymptoms.includes(sym);
+                  return `
+                    <li class="flex items-start gap-2 ${isMatch ? 'font-semibold text-md-primary' : ''}">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${isMatch ? 'bg-md-primary' : 'bg-md-outline'} shrink-0"></span>
+                      <span>${escapeHTML(sym)}</span>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-md-surfaceContainer/75 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-md-primary flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-md-primary"></span>
+                Fysiske symptomer
+              </h4>
+              <ul class="space-y-1.5 text-sm text-[#171D1B]">
+                ${item.vanlige_symptomer.fysiske.map((sym) => {
+                  const isMatch = matchedSymptoms.includes(sym);
+                  return `
+                    <li class="flex items-start gap-2 ${isMatch ? 'font-semibold text-md-primary' : ''}">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${isMatch ? 'bg-md-primary' : 'bg-md-outline'} shrink-0"></span>
+                      <span>${escapeHTML(sym)}</span>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Mestringsstrategier -->
+          <div class="p-4 rounded-2xl bg-md-primaryContainer/45 border border-md-primary/15 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-md-onPrimaryContainer flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-md-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Mestringsstrategier
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              ${item.mestringsstrategier.map((strat) => `
+                <span class="px-3 py-1.5 rounded-full bg-white text-md-onPrimaryContainer text-xs font-medium shadow-2xs border border-md-primary/15">
+                  ${escapeHTML(strat)}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Fyll hurtigvalg i W3-sidemenyen
+    function renderDrawerShortcuts() {
+      const container = document.getElementById('drawerConditionShortcuts');
+      container.innerHTML = psykiskHelseData.psykiske_helseutfordringer.map((item) => `
+        <button type="button"
+                data-shortcut-id="${escapeHTML(item.id)}"
+                class="drawer-shortcut md-ripple w-full min-h-[44px] px-4 py-2.5 rounded-full flex items-center justify-between text-left text-xs font-medium text-md-secondary hover:bg-md-surfaceContainer hover:text-[#171D1B] transition">
+          <span>${escapeHTML(item.navn)}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.drawer-shortcut').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedConditionFilter = btn.dataset.shortcutId;
+          renderOverview();
+          switchTab('oversikt');
+        });
+      });
+    }
+
+    // Render Seksjon 2: Søk & Symptomkartlegging
+    function initMappingSection() {
+      const psychSet = new Set();
+      const physSet = new Set();
+
+      psykiskHelseData.psykiske_helseutfordringer.forEach((c) => {
+        c.vanlige_symptomer.psykiske.forEach((s) => psychSet.add(s));
+        c.vanlige_symptomer.fysiske.forEach((s) => physSet.add(s));
+      });
+
+      const psychContainer = document.getElementById('psychSymptomCheckboxes');
+      const physContainer = document.getElementById('physSymptomCheckboxes');
+
+      function renderSymptomChips() {
+        psychContainer.innerHTML = Array.from(psychSet).map((sym) => {
+          const selected = state.selectedSymptoms.has(sym);
+          return `
+            <button type="button"
+                    data-symptom="${escapeHTML(sym)}"
+                    aria-pressed="${selected}"
+                    class="symptom-chip md-ripple min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium border transition text-left ${
+                      selected
+                        ? 'bg-md-tertiary text-white border-md-tertiary shadow-2xs'
+                        : 'bg-md-surfaceContainer/70 text-[#171D1B] border-md-outlineVariant/60 hover:bg-md-tertiaryContainer/50'
+                    }">
+              ${selected ? '✓ ' : '+ '}${escapeHTML(sym)}
+            </button>
+          `;
+        }).join('');
+
+        physContainer.innerHTML = Array.from(physSet).map((sym) => {
+          const selected = state.selectedSymptoms.has(sym);
+          return `
+            <button type="button"
+                    data-symptom="${escapeHTML(sym)}"
+                    aria-pressed="${selected}"
+                    class="symptom-chip md-ripple min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium border transition text-left ${
+                      selected
+                        ? 'bg-md-primary text-white border-md-primary shadow-2xs'
+                        : 'bg-md-surfaceContainer/70 text-[#171D1B] border-md-outlineVariant/60 hover:bg-md-primaryContainer/50'
+                    }">
+              ${selected ? '✓ ' : '+ '}${escapeHTML(sym)}
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.symptom-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const sym = chip.dataset.symptom;
+            if (state.selectedSymptoms.has(sym)) {
+              state.selectedSymptoms.delete(sym);
+            } else {
+              state.selectedSymptoms.add(sym);
+            }
+            renderSymptomChips();
+            updateMappingResults();
+          });
+        });
+
+        const resetBtn = document.getElementById('resetSymptomsBtn');
+        resetBtn.classList.toggle('hidden', state.selectedSymptoms.size === 0);
+      }
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+        updateMappingResults();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        updateMappingResults();
+        searchInput.focus();
+      });
+
+      document.getElementById('resetSymptomsBtn').addEventListener('click', () => {
+        state.selectedSymptoms.clear();
+        renderSymptomChips();
+        updateMappingResults();
+      });
+
+      renderSymptomChips();
+      updateMappingResults();
+    }
+
+    function updateMappingResults() {
+      const resultsContainer = document.getElementById('mappingResultsContainer');
+      const titleEl = document.getElementById('mappingResultTitle');
+      const badgeEl = document.getElementById('selectedCountBadge');
+
+      badgeEl.textContent = state.selectedSymptoms.size > 0
+        ? `${state.selectedSymptoms.size} symptom(er) valgt`
+        : '';
+
+      const scored = psykiskHelseData.psykiske_helseutfordringer.map((item) => {
+        const allSymptoms = [
+          ...item.vanlige_symptomer.psykiske,
+          ...item.vanlige_symptomer.fysiske
+        ];
+        const matchedSymptoms = allSymptoms.filter((s) => state.selectedSymptoms.has(s));
+
+        const searchableText = [
+          item.navn,
+          item.kategori,
+          item.beskrivelse,
+          ...item.undertyper,
+          ...allSymptoms,
+          ...item.mestringsstrategier
+        ].join(' ').toLowerCase();
+
+        const matchesQuery = state.searchQuery === '' || searchableText.includes(state.searchQuery);
+        const matchesSymptoms = state.selectedSymptoms.size === 0 || matchedSymptoms.length > 0;
+
+        return {
+          item,
+          matchedSymptoms,
+          visible: matchesQuery && matchesSymptoms
+        };
+      })
+      .filter((entry) => entry.visible)
+      .sort((a, b) => b.matchedSymptoms.length - a.matchedSymptoms.length);
+
+      titleEl.textContent = `Relevante treff (${scored.length})`;
+
+      if (scored.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="p-6 rounded-3xl bg-white border border-md-outlineVariant/50 text-center space-y-2">
+            <p class="text-base font-semibold text-[#171D1B]">Ingen direkte treff</p>
+            <p class="text-sm text-md-secondary">Prøv å fjerne noen symptomvalg eller søk med et annet nøkkelord.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = scored
+        .map((entry) => renderConditionCard(entry.item, entry.matchedSymptoms))
+        .join('');
+    }
+
+    // Pusteøvelse (4-4-6) logikk
+    function initBreathingExercise() {
+      const circle = document.getElementById('breathingCircle');
+      const phaseText = document.getElementById('breathingPhaseText');
+      const timerText = document.getElementById('breathingTimerText');
+      const startBtn = document.getElementById('toggleBreathingBtn');
+      const stopBtn = document.getElementById('stopBreathingBtn');
+
+      const phases = [
+        { label: 'Pust inn', duration: 4, cls: 'breathing-inhale' },
+        { label: 'Hold pusten', duration: 4, cls: 'breathing-hold' },
+        { label: 'Pust rolig ut', duration: 6, cls: 'breathing-exhale' }
+      ];
+
+      let phaseIndex = 0;
+      let secondsLeft = phases[0].duration;
+
+      function applyPhase() {
+        const current = phases[phaseIndex];
+        circle.classList.remove('breathing-inhale', 'breathing-hold', 'breathing-exhale');
+        circle.classList.add(current.cls);
+        phaseText.textContent = current.label;
+        timerText.textContent = `${secondsLeft}s`;
+      }
+
+      function stopBreathing() {
+        clearInterval(state.breathingInterval);
+        state.breathingInterval = null;
+        state.breathingActive = false;
+        circle.classList.remove('breathing-inhale', 'breathing-hold', 'breathing-exhale');
+        phaseText.textContent = 'Klar';
+        timerText.textContent = '4s';
+        startBtn.textContent = 'Start pusteøvelse';
+        stopBtn.classList.add('hidden');
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (state.breathingActive) return;
+        state.breathingActive = true;
+        phaseIndex = 0;
+        secondsLeft = phases[0].duration;
+        applyPhase();
+        startBtn.textContent = 'Øvelse pågår...';
+        stopBtn.classList.remove('hidden');
+
+        state.breathingInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            phaseIndex = (phaseIndex + 1) % phases.length;
+            secondsLeft = phases[phaseIndex].duration;
+            applyPhase();
+          } else {
+            timerText.textContent = `${secondsLeft}s`;
+          }
+        }, 1000);
+      });
+
+      stopBtn.addEventListener('click', stopBreathing);
+    }
+
+    // Render Seksjon 3: Beskyttelsesfaktorer
+    function renderProtectionFactors() {
+      const container = document.getElementById('protectionFactorsContainer');
+      const factors = psykiskHelseData.generelle_beskyttelsesfaktorer;
+
+      const descriptions = [
+        'Nære relasjoner, venner, familie eller støttegrupper gir trygghet og tilhørighet.',
+        'Stabil døgnrytme og næringsrik mat gir hjernen og kroppen bedre forutsetninger for restitusjon.',
+        'Regelmessig bevegelse reduserer stresshormoner og styrker humør og energinivå.',
+        'Å ta kontakt med fastlege eller fagperson tidlig forebygger forverring.',
+        'Å snakke åpent om hvordan man har det senker terskelen for støtte og forståelse.'
+      ];
+
+      container.innerHTML = factors.map((factor, idx) => {
+        const checked = state.checkedProtectionFactors.has(idx);
+        return `
+          <button type="button"
+                  data-factor-index="${idx}"
+                  aria-pressed="${checked}"
+                  class="protection-card md-ripple w-full min-h-[64px] p-4 rounded-3xl border text-left flex items-center gap-4 transition shadow-2xs ${
+                    checked
+                      ? 'bg-md-primaryContainer/60 border-md-primary/40'
+                      : 'bg-white border-md-outlineVariant/50 hover:bg-md-surfaceContainer/60'
+                  }">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border transition ${
+              checked
+                ? 'bg-md-primary text-white border-md-primary'
+                : 'bg-md-surfaceContainer text-md-secondary border-md-outlineVariant'
+            }">
+              ${checked
+                ? '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+                : `<span class="text-sm font-bold">${idx + 1}</span>`
+              }
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-bold text-[#171D1B] ${checked ? 'line-through decoration-md-primary/60' : ''}">
+                ${escapeHTML(factor)}
+              </h3>
+              <p class="text-xs sm:text-sm text-md-secondary mt-0.5 leading-relaxed">
+                ${escapeHTML(descriptions[idx] || '')}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.protection-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.factorIndex);
+          if (state.checkedProtectionFactors.has(idx)) {
+            state.checkedProtectionFactors.delete(idx);
+          } else {
+            state.checkedProtectionFactors.add(idx);
+          }
+          renderProtectionFactors();
+        });
+      });
+
+      const completed = state.checkedProtectionFactors.size;
+      const total = factors.length;
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById('protectionProgressText').textContent = `${completed} av ${total} fullført`;
+      document.getElementById('protectionProgressBar').style.width = `${pct}%`;
+    }
+
+    document.getElementById('resetProtectionBtn').addEventListener('click', () => {
+      state.checkedProtectionFactors.clear();
+      renderProtectionFactors();
+    });
+
+    // Render Seksjon 4: Hjelpeinstanser i Norge
+    function renderHelpServices() {
+      const container = document.getElementById('helpServicesContainer');
+
+      container.innerHTML = psykiskHelseData.hjelpeinstanser_norge.map((service) => {
+        const hasPhone = Boolean(service.kontakt);
+        const telClean = hasPhone ? service.kontakt.replace(/\s+/g, '') : '';
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-sm border border-md-outlineVariant/50 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-lg font-bold text-[#171D1B]">${escapeHTML(service.navn)}</h3>
+                ${service.tilgjengelighet ? `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-md-primary"></span>
+                    ${escapeHTML(service.tilgjengelighet)}
+                  </span>
+                ` : ''}
+              </div>
+              ${hasPhone ? `
+                <span class="px-3 py-1.5 rounded-2xl bg-md-surfaceContainer text-md-primary font-bold text-base tracking-wide shrink-0">
+                  ${escapeHTML(service.kontakt)}
+                </span>
+              ` : `
+                <span class="px-3 py-1.5 rounded-2xl bg-md-secondaryContainer text-md-onSecondaryContainer font-semibold text-xs shrink-0">
+                  Førstelinje
+                </span>
+              `}
+            </div>
+
+            ${service.rolle ? `
+              <p class="text-sm text-md-secondary leading-relaxed">
+                ${escapeHTML(service.rolle)}
+              </p>
+            ` : ''}
+
+            ${hasPhone ? `
+              <div class="pt-1">
+                <a href="tel:${escapeHTML(telClean)}"
+                   class="md-ripple md-ripple-light w-full min-h-[48px] px-5 py-3 rounded-full bg-md-primary text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-sm hover:brightness-105 transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <span>Ring ${escapeHTML(service.navn)} (${escapeHTML(service.kontakt)})</span>
+                </a>
+              </div>
+            ` : `
+              <div class="pt-1">
+                <div class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-md-surfaceContainer text-xs text-md-secondary flex items-center gap-2">
+                  <svg class="w-4 h-4 text-md-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Bestill time hos din fastlege via Helsenorge eller legekontorets telefon.</span>
+                </div>
+              </div>
+            `}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Initialiser hele applikasjonen ved oppstart
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOverview();
+      renderDrawerShortcuts();
+      initMappingSection();
+      initBreathingExercise();
+      renderProtectionFactors();
+      renderHelpServices();
+    });
+  </script>
+</body>
+</html>
