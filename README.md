@@ -1,5 +1,11 @@
 # Psykisk Helse – Mobilveileder & Mestringsstøtte
 
+
+
+<img width="640" height="360" alt="image_acfae5f0-0700-4d77-9644-44cac1afc6ae" src="https://github.com/user-attachments/assets/808915ff-1b3c-4b3c-bd16-eec604de47e8" />
+
+
+
 En responsiv, selvforsynt mobilwebapplikasjon utviklet på norsk for å gi strukturert, oversiktlig og tilgjengelig informasjon om vanlige psykiske helseutfordringer, symptomer, mestringsstrategier, beskyttelsesfaktorer og norske hjelpeinstanser.
 
 > **Viktig merknad:** Innholdet i denne applikasjonen er kun ment for informasjons-, opplysnings- og strukturformål. Den erstatter ikke profesjonell medisinsk eller psykologisk vurdering, rådgivning eller behandling.
