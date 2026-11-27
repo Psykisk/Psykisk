@@ -24,7 +24,7 @@ Applikasjonen er bygget med **mobil-først-prinsippet** (`100dvh`, `viewport-fit
 - **Beskyttelsesfaktorer:** Interaktiv sjekkliste over fem sentrale faktorer som styrker psykisk motstandskraft.
 - **Hjelp i Norge:** Direkte hurtiglenker (`tel:`) til **Mental Helse Hjelpetelefonen (`116 123`)**, **Legevakt (`116 117`)** og informasjon om **Fastlege / DPS**.
 
----
+---------
 
 
 
@@ -33,5 +33,10 @@ Applikasjonen er bygget med **mobil-først-prinsippet** (`100dvh`, `viewport-fit
 <img width="1024" height="559" alt="image_6616cf6a-5574-4222-b7d1-50dc4247d993" src="https://github.com/user-attachments/assets/9f353f8d-7a2f-48f7-b6a4-954428f893c4" />
 
 
+
+-----------
+
+
+<img width="1024" height="559" alt="image_daba09cb-aa4d-4612-82d5-7dc1bb2771b7" src="https://github.com/user-attachments/assets/7b2769d6-aac7-418f-a732-a992dbf798f5" />
 
 
