@@ -1,11 +1,15 @@
 # Psykisk
 
 
->>> Psykisk Apper Tilgjengelig 
+>>> Psykisk Apper Tilgjengelig
+>>> 
 
-<<< Psykisk informasjon 
+>>> Psykisk informasjon
+>>> 
 >>> Psykisk Animasjoner
+>>> 
 >>> Psykisk Dillema
+>>> 
 >>> Psykisk Teknologier
 
 ------------
