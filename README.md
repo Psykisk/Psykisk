@@ -10,6 +10,13 @@ som er farlig og utpressende og forhindrer opplevelsen av normal hverdag.
 - trussel om forfølgelse
 - trussel om tyveri
 - trussel om svindel
+- trussel om lyving
+- trussel om advare
+- trussel om bevis
+- trussel om leve farlig
+- trussel om utpressing
+- trussel om voldelig hendelser
+- trusler om psykisk vold
 
 
 Advarsel: Svindel og manipulasjon.
