@@ -23,6 +23,15 @@ Disse sjuke folk er desverre iblandt oss
 - Tilpasningsforstyrrelse (psykiske plager utløst av en konkret livsbelastning eller endring)
 
 
+
+----------
+------------
+
+- Emosjonelt ustabil personlighetsforstyrrelse (ustabile følelser, selvbilde og relasjoner; inkluderer borderline-type)
+- Engstelig (unnvikende) personlighetsforstyrrelse (gjennomgripende hemning, utilstrekkelighetsfølelse og overfølsomhet for kritikk)
+- Dyssosial personlighetsforstyrrelse (manglende respekt for sosiale normer og andres rettigheter)
+
+
 -----------
 --------
 
