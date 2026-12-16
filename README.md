@@ -16,6 +16,12 @@ Disse sjuke folk er desverre iblandt oss
 - kronisk plagsomme
 - Tvangslidelse (OCD) (påtrengende tvangstanker og/eller gjentatte tvangshandlinger)
 
+- Agorafobi (frykt for åpne plasser, folkemengder eller steder det er vanskelig å komme seg vekk fra)
+- Spesifikke fobier (intens frykt for bestemte objekter eller situasjoner, som høyder eller edderkopper)
+- Tvangslidelse (OCD) (påtrengende tvangstanker og/eller gjentatte tvangshandlinger)
+- Posttraumatisk stresslidelse (PTSD) (senreaksjon etter alvorlige, traumatiske hendelser)
+- Tilpasningsforstyrrelse (psykiske plager utløst av en konkret livsbelastning eller endring)
+
 
 -----------
 --------
