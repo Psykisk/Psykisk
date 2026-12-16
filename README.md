@@ -35,4 +35,30 @@ Disse sjuke folk er desverre iblandt oss
 -----------
 --------
 
+De 10 offisielle hoveddiagnosene (ICD-10 / DSM-5)
+Paranoid personlighetsforstyrrelse (gjennomgripende mistenksomhet og mistillit til andres motiver)
+
+
+- Schizoid personlighetsforstyrrelse (tilbaketrekning fra sosiale relasjoner og begrenset følelsesmessig uttrykk)
+
+- 
+Schizotyp personlighetsforstyrrelse (sært atferds- og tankemønster, sosial angst og uvanlige sanseopplevelser; klassifisert som psykoselidelse i ICD-10, men som personlighetsforstyrrelse i DSM-5)
+- Dyssosial / Antisosial personlighetsforstyrrelse (manglende respekt for sosiale normer, regler og andres rettigheter)
+- Emosjonelt ustabil personlighetsforstyrrelse (Borderline) (sterke følelsessvingninger, ustabilt selvbilde og intense, ustabile relasjoner)
+- Dramatiserende (histrionisk) personlighetsforstyrrelse (overdreven følelsesuttrykkelse og sterkt behov for oppmerksomhet)
+- Narsissistisk personlighetsforstyrrelse (storslått selvbilde, behov for beundring og manglende empati)
+Engstelig (unnvikende) personlighetsforstyrrelse (sosial hemning, utilstrekkelighetsfølelse og overfølsomhet for negativ vurdering)
+- Avhengig personlighetsforstyrrelse (sterkt behov for å bli tatt vare på, underdanighet og frykt for å bli forlatt)
+Tvangspreget (anankastisk) personlighetsforstyrrelse (opptatthet av orden, perfeksjonisme og kontroll)
+Underkategorier og øvrige kategorier (for å fullføre 15)
+- Emosjonelt ustabil personlighetsforstyrrelse – impulsiv type (underkategori i ICD-10 preget av manglende impulskontroll og sinneutbrudd)
+- Emosjonelt ustabil personlighetsforstyrrelse – borderline type (underkategori i ICD-10 preget av tomhetsfølelse, identitetsusikkerhet og frykt for å bli forlatt)
+- Passiv-aggressiv (negativistisk) personlighetsforstyrrelse (tidligere DSM-kategori preget av indirekte motstand mot krav og autoriteter)
+- Depressiv personlighetsforstyrrelse (tidligere foreslått DSM-kategori preget av vedvarende pessimisme, selvkritikk og nedstemthet)
+- Uspesifisert / Blandet personlighetsforstyrrelse (brukes når kriteriene for en personlighetsforstyrrelse er oppfylt, men trekkene dekker flere kategorier uten at én dominerer)
+
+
+
+--------
+------------
 Disse er største trusselen på sosial ødeleggelser i samfunnet 
