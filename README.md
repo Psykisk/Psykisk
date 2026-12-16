@@ -62,34 +62,40 @@ Underkategorier og øvrige kategorier (for å fullføre 15)
 ------------
 
 De 10 offisielle hoveddiagnosene (ICD-10 / DSM-5)
-Paranoid personlighetsforstyrrelse
+
+- Paranoid personlighetsforstyrrelse
 Gjennomgripende mistenksomhet og mistillit til andres motiver.
-Schizoid personlighetsforstyrrelse
+- Schizoid personlighetsforstyrrelse
 Tilbaketrekning fra sosiale relasjoner og begrenset følelsesmessig uttrykk.
-Schizotyp personlighetsforstyrrelse
+- Schizotyp personlighetsforstyrrelse
 Sært atferds- og tankemønster, sosial angst og uvanlige sanseopplevelser (klassifisert som psykoselidelse i ICD-10, men som personlighetsforstyrrelse i DSM-5).
-Dyssosial / Antisosial personlighetsforstyrrelse
+- Dyssosial / Antisosial personlighetsforstyrrelse
 Manglende respekt for sosiale normer, regler og andres rettigheter.
-Emosjonelt ustabil personlighetsforstyrrelse (Borderline)
+- Emosjonelt ustabil personlighetsforstyrrelse (Borderline)
 Sterke følelsessvingninger, ustabilt selvbilde og intense, ustabile relasjoner.
-Dramatiserende (histrionisk) personlighetsforstyrrelse
+- Dramatiserende (histrionisk) personlighetsforstyrrelse
 Overdreven følelsesuttrykkelse og sterkt behov for oppmerksomhet.
-Narsissistisk personlighetsforstyrrelse
+
+- Narsissistisk personlighetsforstyrrelse
 Storslått selvbilde, behov for beundring og manglende empati.
 Engstelig (unnvikende) personlighetsforstyrrelse
 Sosial hemning, utilstrekkelighetsfølelse og overfølsomhet for negativ vurdering.
-Avhengig personlighetsforstyrrelse
+- Avhengig personlighetsforstyrrelse
 Sterkt behov for å bli tatt vare på, underdanighet og frykt for å bli forlatt.
-Tvangspreget (anankastisk) personlighetsforstyrrelse
+
+- Tvangspreget (anankastisk) personlighetsforstyrrelse
 Opptatthet av orden, perfeksjonisme og kontroll.
 Underkategorier og øvrige kategorier
-Emosjonelt ustabil personlighetsforstyrrelse – impulsiv type
+
+- Emosjonelt ustabil personlighetsforstyrrelse – impulsiv type
 Underkategori i ICD-10 preget av manglende impulskontroll og sinneutbrudd.
-Emosjonelt ustabil personlighetsforstyrrelse – borderline type
+
+- Emosjonelt ustabil personlighetsforstyrrelse – borderline type
 Underkategori i ICD-10 preget av tomhetsfølelse, identitetsusikkerhet og frykt for å bli forlatt.
 Passiv-aggressiv (negativistisk) personlighetsforstyrrelse
 Tidligere DSM-kategori preget av indirekte motstand mot krav og autoriteter.
-Depressiv personlighetsforstyrrelse
+
+- Depressiv personlighetsforstyrrelse
 Tidligere foreslått DSM-kategori preget av vedvarende pessimisme, selvkritikk og nedstemthet.
 Uspesifisert / Blandet personlighetsforstyrrelse
 Brukes når kriteriene for en personlighetsforstyrrelse er oppfylt, men trekkene dekker flere kategorier uten at én dominerer.
