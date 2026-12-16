@@ -58,6 +58,65 @@ Underkategorier og øvrige kategorier (for å fullføre 15)
 - Uspesifisert / Blandet personlighetsforstyrrelse (brukes når kriteriene for en personlighetsforstyrrelse er oppfylt, men trekkene dekker flere kategorier uten at én dominerer)
 
 
+-----------
+------------
+
+De 10 offisielle hoveddiagnosene (ICD-10 / DSM-5)
+Paranoid personlighetsforstyrrelse
+Gjennomgripende mistenksomhet og mistillit til andres motiver.
+Schizoid personlighetsforstyrrelse
+Tilbaketrekning fra sosiale relasjoner og begrenset følelsesmessig uttrykk.
+Schizotyp personlighetsforstyrrelse
+Sært atferds- og tankemønster, sosial angst og uvanlige sanseopplevelser (klassifisert som psykoselidelse i ICD-10, men som personlighetsforstyrrelse i DSM-5).
+Dyssosial / Antisosial personlighetsforstyrrelse
+Manglende respekt for sosiale normer, regler og andres rettigheter.
+Emosjonelt ustabil personlighetsforstyrrelse (Borderline)
+Sterke følelsessvingninger, ustabilt selvbilde og intense, ustabile relasjoner.
+Dramatiserende (histrionisk) personlighetsforstyrrelse
+Overdreven følelsesuttrykkelse og sterkt behov for oppmerksomhet.
+Narsissistisk personlighetsforstyrrelse
+Storslått selvbilde, behov for beundring og manglende empati.
+Engstelig (unnvikende) personlighetsforstyrrelse
+Sosial hemning, utilstrekkelighetsfølelse og overfølsomhet for negativ vurdering.
+Avhengig personlighetsforstyrrelse
+Sterkt behov for å bli tatt vare på, underdanighet og frykt for å bli forlatt.
+Tvangspreget (anankastisk) personlighetsforstyrrelse
+Opptatthet av orden, perfeksjonisme og kontroll.
+Underkategorier og øvrige kategorier
+Emosjonelt ustabil personlighetsforstyrrelse – impulsiv type
+Underkategori i ICD-10 preget av manglende impulskontroll og sinneutbrudd.
+Emosjonelt ustabil personlighetsforstyrrelse – borderline type
+Underkategori i ICD-10 preget av tomhetsfølelse, identitetsusikkerhet og frykt for å bli forlatt.
+Passiv-aggressiv (negativistisk) personlighetsforstyrrelse
+Tidligere DSM-kategori preget av indirekte motstand mot krav og autoriteter.
+Depressiv personlighetsforstyrrelse
+Tidligere foreslått DSM-kategori preget av vedvarende pessimisme, selvkritikk og nedstemthet.
+Uspesifisert / Blandet personlighetsforstyrrelse
+Brukes når kriteriene for en personlighetsforstyrrelse er oppfylt, men trekkene dekker flere kategorier uten at én dominerer.
+
+
+-------------
+----------
+
+
+De 10 offisielle hoveddiagnosene (ICD-10 / DSM-5)
+Paranoid personlighetsforstyrrelse: Gjennomgripende mistenksomhet og mistillit til andres motiver.
+Schizoid personlighetsforstyrrelse: Tilbaketrekning fra sosiale relasjoner og begrenset følelsesmessig uttrykk.
+Schizotyp personlighetsforstyrrelse: Sært atferds- og tankemønster, sosial angst og uvanlige sanseopplevelser (klassifisert som psykoselidelse i ICD-10, men som personlighetsforstyrrelse i DSM-5).
+Dyssosial / Antisosial personlighetsforstyrrelse: Manglende respekt for sosiale normer, regler og andres rettigheter.
+Emosjonelt ustabil personlighetsforstyrrelse (Borderline): Sterke følelsessvingninger, ustabilt selvbilde og intense, ustabile relasjoner.
+Dramatiserende (histrionisk) personlighetsforstyrrelse: Overdreven følelsesuttrykkelse og sterkt behov for oppmerksomhet.
+Narsissistisk personlighetsforstyrrelse: Storslått selvbilde, behov for beundring og manglende empati.
+Engstelig (unnvikende) personlighetsforstyrrelse: Sosial hemning, utilstrekkelighetsfølelse og overfølsomhet for negativ vurdering.
+Avhengig personlighetsforstyrrelse: Sterkt behov for å bli tatt vare på, underdanighet og frykt for å bli forlatt.
+Tvangspreget (anankastisk) personlighetsforstyrrelse: Opptatthet av orden, perfeksjonisme og kontroll.
+Underkategorier og øvrige kategorier
+Emosjonelt ustabil personlighetsforstyrrelse – impulsiv type: Underkategori i ICD-10 preget av manglende impulskontroll og sinneutbrudd.
+Emosjonelt ustabil personlighetsforstyrrelse – borderline type: Underkategori i ICD-10 preget av tomhetsfølelse, identitetsusikkerhet og frykt for å bli forlatt.
+Passiv-aggressiv (negativistisk) personlighetsforstyrrelse: Tidligere DSM-kategori preget av indirekte motstand mot krav og autoriteter.
+Depressiv personlighetsforstyrrelse: Tidligere foreslått DSM-kategori preget av vedvarende pessimisme, selvkritikk og nedstemthet.
+Uspesifisert / Blandet personlighetsforstyrrelse: Brukes når kriteriene for en personlighetsforstyrrelse er oppfylt, men trekkene dekker flere kategorier uten at én dominerer.
+
 
 --------
 ------------
