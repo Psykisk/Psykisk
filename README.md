@@ -3,7 +3,7 @@
 
 Pass dere for personlighet mennesker med manipulering av psykiske ustabile som kan være kontrollene og manipulere og det er nordmenn med alvorlig 
 psykiske diagnoser for både kvinner og menn
-som er farlig og utpressende og forhindrer normal hverdag.
+som er farlig og utpressende og forhindrer opplevelsen av normal hverdag.
 
 
 Advarsel: Svindel og manipulasjon
