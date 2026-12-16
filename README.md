@@ -11,3 +11,4 @@ Disse sjuke folk er desverre iblandt osss
 - maniske
 - farlige
 - kronisk plagsomme
+- Tvangslidelse (OCD) (påtrengende tvangstanker og/eller gjentatte tvangshandlinger)
