@@ -23,6 +23,53 @@ Disse sjuke folk er desverre iblandt oss
 - Tilpasningsforstyrrelse (psykiske plager utløst av en konkret livsbelastning eller endring)
 
 
+------------
+------------
+
+- Det er viktig å være tydelig på at ingen psykisk diagnose i seg selv gjør et menneske automatisk "farlig". Innen psykologi og psykiatri ser man på symptomer, funksjonsnivå, impulsivitet, rusbruk og livssituasjon – ikke bare selve merkelappen på en diagnose. De aller fleste med alvorlige psykiske lidelser er langt oftere utsatt for å bli skadet av andre eller av seg selv, enn at de utgjør en fare for omgivelsene.
+
+- Når folk søker etter "farlige psykiske diagnoser", sikter de som regel til tilstander som kan innebære høy risiko for selvskading/selvmord, alvorlig virkelighetsbrist (psykose), sterk impulsivitet eller manglende impulskontroll. Her er ti diagnoser som ofte trekkes frem i slike sammenhenger på grunn av potensielt alvorlige utslag:
+- 
+1. Alvorlig depresjon (Major Depressive Disorder)
+ * Hvorfor det kan være risikofylt: Hovedfaren her er selvmordsrisiko, spesielt ved dyp håpløshet, indre uro, søvnmangel eller når energien begynner å vende tilbake før de mørke tankene har sluppet taket.
+ * Nøkkelfaktorer: Langvarig nedstemthet, tap av livsgnist, selvmordstanker og sosial tilbaketrekning.
+2. Bipolar lidelse (særlig type I og alvorlige manier)
+ * Hvorfor det kan være risikofylt: Under maniske episoder kan personer oppleve redusert behov for søvn, grandiositet, vrangforestillinger og kraftig nedsatt risikovurdering (for eksempel farlig kjøring, økonomisk ruin eller risikofylt atferd). Depressive faser innebærer også selvmordsfare.
+ * Nøkkelfaktorer: Kraftige svingninger mellom mani/hypomani og dyp depresjon.
+3. Schizofreni og andre psykotiske lidelser
+ * Hvorfor det kan være risikofylt: Psykose innebærer at evnen til å skille mellom indre opplevelser og ytre virkelighet svekkes. Hallusinasjoner (for eksempel hørselshallusinasjoner med befalinger) eller paranoide vrangforestillinger kan i sjeldne tilfeller føre til at en person handler på frykt eller vrangforestillinger, eller utsetter seg selv for alvorlig fare.
+ * Nøkkelfaktorer: Vrangforestillinger, hallusinasjoner, desorganisert tale/atferd og tilbaketrekning.
+4. Antisosial personlighetsforstyrrelse (ASPD)
+ * Hvorfor det kan være risikofylt: Kjennetegnes av vedvarende mønster av ignorering og krenkelse av andres rettigheter, lav empati, manglende anger, impulsivitet og tendens til lovbrudd eller aggresjon.
+ * Nøkkelfaktorer: Gjentatt regel- eller lovbrudd, svindel, impulsivitet og manipulerende eller aggressiv atferd.
+5. Emosjonelt ustabil personlighetsforstyrrelse / Borderline (EUPF)
+ * Hvorfor det kan være risikofylt: Preget av intens følelsesmessig ustabilitet, frykt for å bli forlatt, indre tomhet og sterk impulsivitet. Dette gir ofte forhøyet risiko for selvskading og suicidale handlinger under akutt følelsesmessig overbelastning.
+ * Nøkkelfaktorer: Raske stemningsskifter, impulsive handlinger, selvskading og ustabile relasjoner.
+6. Paranoid personlighetsforstyrrelse
+ * Hvorfor det kan være risikofylt: En grunnleggende og vedvarende mistillit til andre mennesker, der nøytrale eller vennlige handlinger lett tolkes som skjulte trusler, svik eller fiendtlighet.
+ * Nøkkelfaktorer: Sterk mistenksomhet, langvarig nag og overtolkning av andres intensjoner.
+7. Anoreksi (Anorexia nervosa)
+ * Hvorfor det kan være risikofylt: Har en av de høyeste dødelighetene blant psykiske lidelser. Alvorlig underernæring og elektrolyttforstyrrelser kan gi hjertesvikt, organsvikt og alvorlige medisinske komplikasjoner, i tillegg til selvmordsrisiko.
+ * Nøkkelfaktorer: Ekstrem vektreduksjon, forvrengt kroppsbilde og sterk frykt for å gå opp i vekt.
+8. Rusmiddelrelaterte lidelser (alvorlig avhengighet / rusutløst psykose)
+ * Hvorfor det kan være risikofylt: Rusmidler forsterker impulsivitet, svekker dømmekraften og kan utløse psykose, overdose, ulykker, vold eller alvorlige abstinenser (som i noen tilfeller kan være livstruende uten medisinsk oppfølging).
+ * Nøkkelfaktorer: Tap av kontroll over inntak, abstinenssymptomer og alvorlige konsekvenser for helse og livssituasjon.
+9. Intermitterende eksplosiv lidelse (IED)
+ * Hvorfor det kan være risikofylt: Kjennetegnes av gjentatte, plutselige utbrudd av aggressiv atferd som står i sterkt misforhold til det som utløste situasjonen – enten verbalt eller fysisk mot personer, dyr eller gjenstander.
+ * Nøkkelfaktorer: Plutselige, kortvarige raseriutbrudd med dårlig impulskontroll og påfølgende anger eller utmattelse.
+10. Posttraumatisk stresslidelse (PTSD) – ved alvorlig dissosiasjon eller hyperaktivering
+ * Hvorfor det kan være risikofylt: Etter alvorlige traumer kan gjenopplevelser (flashbacks), sterk årvåkenhet, søvnvansker og følelsesmessig nummenhet føre til farlige situasjoner, selvmedisinering med rus, dissosiasjon eller selvmordstanker.
+ * Nøkkelfaktorer: Påtrengende minner/mareritt, unngåelse, overreaksjon på stimuli og vedvarende alarmberedskap.
+Hva avgjør faktisk risiko i praksis?
+I klinisk vurdering ser fagfolk på helheten fremfor diagnosen alene:
+ * Tidligere atferd: Tidligere vold, selvskading eller selvmordsforsøk er blant de viktigste risikomarkørene.
+ * Rus og søvn: Kombinasjonen av rusmidler, søvnmangel og psykisk ubalanse øker risikoen kraftig.
+ * Behandling og støtte: Med riktig behandling, medisiner, terapi og nettverk kan risikoen reduseres dramatisk.
+> Trenger du eller noen du kjenner hjelp akkurat nå?
+> I Norge kan du kontakte Mental Helse på 116 123 (døgnåpent og gratis), Legevakten på 116 117, eller ringe 113 ved akutt livsfare.
+
+
+
 
 ----------
 ------------
