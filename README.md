@@ -5,6 +5,12 @@ Pass dere for personlighet mennesker med manipulering av psykiske ustabile som k
 psykiske diagnoser for både kvinner og menn
 som er farlig og utpressende og forhindrer opplevelsen av normal hverdag.
 
+- trussel om vold
+- trussel om manipulasjon
+- trussel om forfølgelse
+- trussel om tyveri
+- trussel om svindel
+
 
 Advarsel: Svindel og manipulasjon.
 
