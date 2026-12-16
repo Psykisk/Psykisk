@@ -1,9 +1,21 @@
 
 
 
-Pass dere for bedragere og manipulering av psykiske 
-ustabile psykopater og det er nordmenn med alvorlig 
-svindle diagnoser for både kvinner og menn
+Pass dere for personlighet mennesker med manipulering av psykiske ustabile som kan være kontrollene og manipulere og det er nordmenn med alvorlig 
+psykiske diagnoser for både kvinner og menn
+som er farlig og utpressende og forhindrer normal hverdag.
+
+
+Advarsel: Svindel og manipulasjon
+Vær oppmerksom på risikoen for svindel, utpressing og bevisst manipulasjon fra mennesker som utnytter tillit, frykt eller sårbarhet. Slik adferd kan ramme både kvinner og menn, og det er viktig å holde hodet kaldt i møte med påstander som virker urealistiske, truende eller for gode til å være sanne.
+Ikke del sensitiv informasjon, passord, bankdetaljer eller personopplysninger med ukjente eller personer du ikke stoler fullt ut på. Dobbeltsjekk alltid kilder, avtaler og betalingskrav på egen hånd før du handler.
+Hvis du eller noen du kjenner opplever trusler, trakassering eller økonomisk svindel, ta vare på dokumentasjon og kontakt politiet eller relevante hjelpetjenester. Årvåkenhet og tydelige grenser er det beste vernet.
+
+
+
+---------------
+
+
 
 
 Disse sjuke folk er desverre iblandt oss
